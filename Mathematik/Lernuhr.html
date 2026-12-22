@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#006f68"><title>Lernuhr · Android</title>
+<style>
+*{box-sizing:border-box}body{--ink:#162e47;--teal:#006f68;--red:#cc4033;--blue:#1365bb;background:#f3f6f9;color:var(--ink);font:600 clamp(16px,1.36vw,26px) Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #cbd7e2;border-radius:.65em;padding:.63em .9em;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{background:#e3f1f3}button:active{transform:translateY(1px)}button.on,.primary{background:var(--teal);color:white;border-color:transparent}.primary:hover{background:#005852}button:focus-visible{outline:4px solid orange}
+header,nav,.row,footer,main,.brand{display:flex;align-items:center;justify-content:center;gap:.55em}
+header{height:10vh;min-height:66px;background:white;border-bottom:1px solid #dae2eb;justify-content:space-between;padding:0 3vw}
+.brand{font-size:1.42em;letter-spacing:-.04em;gap:.4em}.logo{width:1.35em}
+nav{height:100%;gap:1vw}nav button{height:100%;border:0;border-radius:0;color:#526477;padding:0 1vw}nav .active{color:var(--teal);box-shadow:inset 0 -4px var(--teal)}
+main{height:78vh;min-height:495px;gap:5vw;padding:1vh 3vw}
+.face{width:min(50vw,74vh);display:block;touch-action:none;overflow:visible;filter:drop-shadow(0 .55em .65em #16345417)}
+aside{width:35vw;text-align:center;display:grid;gap:2.6vh;justify-items:stretch}
+.card{background:white;border:1px solid #dae3ec;border-radius:1.25em;box-shadow:0 5px 15px #16345406;padding:1.25em}
+.big{font-size:min(9.6vw,16vh);line-height:1.15;letter-spacing:-.045em;font-weight:bold}
+.red{color:var(--red)}.blue{color:var(--blue)}.green{color:var(--teal)}
+h2,h3,p{margin:.35em 0}h2{font-size:min(2.65vw,5vh)}h3{font-size:1.55em}
+.small{color:#51667b;font-size:.94em;line-height:1.4}
+.spread{justify-content:space-between}.wrap{flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em}.steps button{padding:.6em .1em;font-size:1.12em}
+footer{min-height:max(12vh,72px);background:white;border-top:1px solid #dae2eb;gap:.7em;padding:.5em;flex-wrap:wrap}
+button svg{width:1.2em;vertical-align:middle;margin-right:.4em}
+dialog{color:inherit;border:none;border-radius:1em;width:min(680px,95vw);padding:1.5em;font-size:clamp(17px,1.4vw,23px)}dialog::backdrop{background:#102a4366}
+label{display:flex;align-items:center;gap:.5em;min-height:48px}input[type=checkbox]{width:24px;min-height:24px;accent-color:var(--teal)}.opts{display:grid;grid-template-columns:1fr 1fr;margin:1em 0}
+.duo{display:grid;grid-template-columns:1fr 1fr 1fr;width:96%;text-align:center;align-items:center}.duo .face{width:min(30vw,44vh);margin:.35em auto}.duo input,.duo strong{font-size:1.55em;display:inline-block;padding:.18em .4em}.duo .big{font-size:4vw}
+main.duration{flex-direction:column;gap:1vh}.line{width:min(85vw,105vh);height:16vh}
+@media(max-aspect-ratio:6/5),(max-width:850px){
+header,main,nav{height:auto;flex-wrap:wrap;padding:.5em;gap:.5em}nav{order:3;width:100%}nav button{height:44px}
+aside{width:min(95vw,540px)}.face{width:min(85vw,55vh)}h2{font-size:1.6em}.big{font-size:min(22vw,120px)}.duo{grid-template-columns:1fr 1fr}.duo aside{grid-column:1/-1;grid-row:2;margin:1em auto}.duo .face{width:43vw}.duo .big{font-size:2em}.line{width:100%}.row{flex-wrap:wrap}.opts{grid-template-columns:1fr}}
+body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+button,select,input{min-height:48px}svg.face,button,header{user-select:none;-webkit-user-select:none}
+dialog{max-height:90dvh;overflow:auto}summary{padding:12px 0}
+@media(max-width:1024px),(orientation:portrait){
+body{font-size:16px}
+header,main,nav{height:auto;min-height:0;gap:6px;flex-wrap:wrap}
+header{min-height:0;padding:5px 10px 0}
+nav{order:3;width:100%;display:grid;grid-template-columns:1.23fr .75fr 1.1fr 1fr;gap:0}
+nav button{font-size:clamp(13px,3.7vw,17px);padding:0;min-height:46px}
+button,select{padding:.48em .6em}
+main{padding:10px;gap:10px}
+.face{width:min(87vw,45dvh,550px)}
+aside{width:min(100%,550px);gap:8px;min-width:0}
+.card{padding:10px;border-radius:16px}
+.big{font-size:clamp(42px,8dvh,90px);line-height:1}
+h2,h3{font-size:clamp(20px,3dvh,30px);margin:.2em 0}
+#feedback:empty{display:none}
+.steps{gap:6px}.steps button{font-size:clamp(15px,4vw,18px);padding:3px 0}
+.row{gap:6px}.row button{flex:1;white-space:nowrap}
+footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;min-height:0}
+footer>*{width:100%;min-width:0;font-size:clamp(14px,3.65vw,17px)}
+footer>:last-child:nth-child(odd){grid-column:1/-1}
+.duo{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo aside{grid-column:1/-1;grid-row:2;width:100%;margin:10px auto 0}
+.duo .face{width:min(45vw,32dvh)}.duo input{font-size:clamp(16px,5vw,21px);padding:3px}
+.duo .big{font-size:32px}.line{width:100%;height:auto}
+dialog{padding:14px;width:96vw;max-width:96vw}dialog .row{flex-wrap:wrap}dialog button{max-width:105px}
+main .big[style]{font-size:clamp(38px,12vw,65px)!important}
+}
+@media(orientation:portrait){main{flex-direction:column}aside{width:min(96vw,550px)}}
+@media(orientation:landscape) and (max-width:1024px){
+header{flex-wrap:nowrap;padding:3px 8px}nav{order:0;width:55%}nav button{font-size:14px}
+.brand{font-size:0}.logo{width:34px}
+main{flex-wrap:nowrap;gap:2vw}.face{width:min(43vw,76dvh)}
+aside{width:48vw}.big{font-size:12dvh}
+.card{padding:6px}.steps button{font-size:16px}
+footer{display:flex;flex-wrap:wrap}footer>*{width:auto;flex:1 1 auto;font-size:15px}
+.duo{grid-template-columns:30% 40% 30%}.duo aside{grid-column:2;grid-row:1;margin:0}.duo .face{width:min(27vw,46dvh)}
+.line{width:min(90vw,125dvh)}
+main .big[style]{font-size:8vw!important}
+}
+@media(max-width:370px){.brand{font-size:19px}.row button{font-size:14px}.steps button{font-size:14px}}
+@media(max-height:520px) and (orientation:landscape){#full{font-size:0;border-radius:10px}#full svg{width:23px;margin:0}header button{min-width:46px}.row button{font-size:14px}}
+</style>
+<header><div class="brand"><svg class="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#006f68"/><path d="M20 8V20L29 25" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Lernuhr</div><nav></nav><div class="row"><button onclick="settings()" aria-label="Einstellungen" title="Einstellungen" id="prefs"></button><button onclick="full()" id="full"></button></div></header>
+<main></main><footer></footer><dialog></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),main=$('main'),foot=$('footer'),dlg=$('dialog');
+const icon=d=>'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+$('#prefs').innerHTML=icon('M3 7H8M12 7H21M3 17H13M17 17H21M8 4V10H12V4ZM13 14V20H17V14Z').replace('viewBox','style="margin:0" viewBox');
+function fullLabel(){$('#full').innerHTML=icon('M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')+(document.fullscreenElement?'Verkleinern':'Vollbild')}
+fullLabel();document.onfullscreenchange=fullLabel;
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('Öffne die Datei in Chrome, um den Vollbildmodus zu nutzen.')}}
+const mod=(v,n=1440)=>(v%n+n)%n,pad=n=>String(n).padStart(2,'0'),fmt=v=>pad(Math.floor(mod(v)/60))+':'+pad(mod(v)%60);
+function say(v){let h=Math.floor(v/60)%12||12,n=h%12+1,m=v%60;
+return m===0?h+' Uhr':m===15?'Viertel nach '+h:m===30?'Halb '+n:m===45?'Viertel vor '+n:m===25?'Fünf vor halb '+n:m===35?'Fünf nach halb '+n:m<30?m+' nach '+h:60-m+' vor '+n}
+const duration=d=>(d>=60?Math.floor(d/60)+' h ':'')+(d%60||!d?d%60+' min':'');
+const button=(name,action,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+name+'</button>';
+const select=(title,items,val,action)=>'<select aria-label="'+title+'" onchange="'+action+'">'+items.map(([v,l])=>'<option value="'+v+'" '+(v==val?'selected':'')+'>'+l+'</option>').join('')+'</select>';
+const levels=[[60,'Ganze Stunden'],[30,'Halbe Stunden'],[15,'Viertelstunden'],[5,'5 Minuten'],[1,'Minutengenau']];
+const areas=[[0,'Keine Flächen'],[1,'Viertelstunden'],[2,'Halbstunden'],[3,'Seit der vollen Stunde'],[4,'Bis zur vollen Stunde'],[5,'Vergangen und übrig']];
+let mode=0,time=500,start=520,end=615,level=5,sector=0,view=0,task=555,guess=480,kind=0,shown=false,feedback='',running=0,drag=null,missing=0,showLine=true;
+let opt={minutes:true,outer:false,mono:false,hour:true,minute:true,words:true,other:false,free:false},snap=1,freeAngle=null;
+let target=60,blind=true,elapsed=0,origin=0,watch=0;
+const pt=(a,r)=>[200+Math.sin(a*Math.PI/180)*r,200-Math.cos(a*Math.PI/180)*r];
+function face(v,key='',seconds=null){
+let demo=mode===0,clean=mode>=2,area=demo?sector:0,m=v%60;
+let s='<circle cx="200" cy="200" r="196" fill="white" stroke="#18354e" stroke-width="6"/>';
+function slice(a,b,c){if(b<=a)return;s+=b-a===60?'<circle cx="200" cy="200" r="192" fill="'+c+'"/>':'<path d="M200 200 L'+pt(a*6,192)+' A192 192 0 '+(b-a>30?1:0)+' 1 '+pt(b*6,192)+'Z" fill="'+c+'" stroke="white"/>'}
+if(area===1||area===2){let q=area*15;for(let i=0;i<60/q;i++)slice(i*q,(i+1)*q,['#a9e6d6','#ffe29b','#c7dafa','#f5c5b8'][i])}
+if(area===3||area===5)slice(0,m,'#a9e6d6');if(area>=4)slice(m,60,'#ffe19b');
+function line(a,r,R,c,w,attr=''){let [x,y]=pt(a,r),[X,Y]=pt(a,R);s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+attr+'/>'}
+function label(a,r,t,size,c){let [x,y]=pt(a,r);s+='<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" fill="'+c+'">'+t+'</text>'}
+let nums=mode===3||(!clean&&opt.minutes),outer=demo&&opt.outer;
+for(let i=0;i<60;i++){let major=i%5===0;line(i*6,major?179:185,190,major?'#162e47':'#7c90a3',major?3.8:1.5);
+if(major){label(i*6,nums?131:146,i/5||12,32,'#142e46');if(nums)label(i*6,163,pad(i),15,'#1365bb');if(outer)label(i*6,nums?102:113,i?i/5+12:12,16,'#596979')}}
+function hand(hour){let a=hour?(demo&&opt.free&&freeAngle!==null?freeAngle:v/2):m*6,R=hour?(outer?85:100):154;
+line(a,-12,R,opt.mono?'#142e46':hour?'var(--red)':'var(--blue)',hour?12:7);
+if(key)line(a,hour?24:125,R,'transparent',54,'data-key="'+key+'" data-hour="'+Number(hour)+'" style="cursor:grab"')}
+if(!demo||opt.hour)hand(true);if(!demo||opt.minute)hand(false);
+if(seconds!==null)line(seconds*6,-22,176,'#00846f',2.5);
+return s+'<circle cx="200" cy="200" r="9" fill="#162e47"/><circle cx="200" cy="200" r="3" fill="white"/>'}
+function clock(v,key='',seconds=null){return '<svg class="face" role="img" aria-label="Analoge Uhr" viewBox="0 0 400 400">'+face(v,key,seconds)+'</svg>'}
+const digital=v=>'<div class="big"><span class="red">'+fmt(v).slice(0,2)+'</span>:<span class="blue">'+fmt(v).slice(3)+'</span></div>';
+function steps(){return '<div class="steps">'+[-60,-15,-5,-1,60,15,5,1].map(n=>button((n>0?'+':'−')+duration(Math.abs(n)),'shiftTime('+n+')',Math.abs(n)==60?'red':'blue')).join('')+'</div>'}
+function stop(){clearInterval(running);running=0;clearInterval(watch);watch=0}
+function change(i){stop();mode=i;window.scrollTo(0,0);shown=false;feedback='';render()}
+function shiftTime(n){stop();freeAngle=null;if(mode===0)time=mod(time+n);if(mode===1&&kind&&!shown){guess=mod(guess+n);feedback=''}render()}
+function randomTime(old){let v;do{v=Math.floor(Math.random()*1440/level)*level}while(v%720===old%720);return v}
+function next(){stop();shown=false;feedback='';freeAngle=null;
+if(mode===0)time=randomTime(time);
+if(mode===1){task=randomTime(task);guess=randomTime(task)}
+if(mode===2){start=420+Math.floor(Math.random()*540/level)*level;end=start+level*(1+Math.floor(Math.random()*180/level))}
+render()}
+function toggleRun(){if(running)stop();else{freeAngle=null;running=setInterval(()=>{time=mod(time+1);refresh()},250)}render()}
+function now(){let d=new Date();shiftTime(d.getHours()*60+d.getMinutes()-time)}
+function details(){let m=time%60;
+if(opt.free)return '<h2>Freie Zeiger</h2><p>Wo müsste der kurze Zeiger stehen?</p>';
+if(view===1)return '<h2>Wie spät ist es?</h2>'+button('Auflösen','view=0;render()','primary');
+return digital(time)+(opt.words?'<h2>'+say(time)+'</h2>':'')+(opt.other?'<h3>oder '+fmt(time+720)+' Uhr</h3>':'')+
+(sector?'<h3 class="green">'+(['','¼ h = 15 min','½ h = 30 min',m+' min vergangen',60-m+' min bis zur nächsten Stunde',m+' min + '+(60-m)+' min = 60 min'][sector])+'</h3>':'')}
+function explore(){
+main.innerHTML=(view===2?'':clock(time,'time'))+'<aside><div class="card" id="read">'+details()+'</div>'+steps()+'<div class="row">'+button('± 12 h','shiftTime(720)')+button('Jetzt','now()')+button(running?'Anhalten':'Zeitraffer','toggleRun()',running?'on':'')+'</div></aside>';
+foot.innerHTML=select('Anzeige',[[0,'Beide Uhren'],[1,'Nur analog'],[2,'Nur digital']],view,'view=+this.value;opt.free=false;render()')+select('Flächen',areas,sector,'sector=+this.value;view=0;render()')+select('Zufallsschritte',levels,level,'level=+this.value')+button('Zufallszeit','next()','primary')+button('Uhr einstellen','settings()')}
+function practice(){
+main.innerHTML=clock(kind?(shown?task:guess):task,kind&&!shown?'guess':'')+'<aside><div class="card">'+(kind?'<p>Stelle die Uhr ein.</p>'+(kind===1?digital(task):'<h2>'+say(task)+'</h2>'):'<h2>Welche beiden Uhrzeiten passen?</h2>')+
+(shown?'<h2 class="green">'+fmt(task%720)+' oder '+fmt(task%720+720)+'</h2><h3>'+say(task)+'</h3>':'')+'</div>'+
+(kind&&!shown?steps()+'<h3 id="feedback" class="green">'+feedback+'</h3>'+button('Prüfen','checkGuess()','primary'):'')+button(shown?'Lösung ausblenden':'Lösung zeigen','shown=!shown;render()')+'</aside>';
+foot.innerHTML=select('Aufgabe',[[0,'Uhr ablesen'],[1,'Digital → analog'],[2,'Worte → analog']],kind,'kind=+this.value;next()')+select('Schwierigkeit',levels,level,'level=+this.value;next()')+button('Neue Aufgabe','next()','primary')}
+function checkGuess(){feedback=guess%720===task%720?'Richtig!':guess%60!==task%60?'Prüfe den langen Zeiger.':'Prüfe den kurzen Zeiger.';render()}
+function numberLine(){
+let a=start,d=mod(end-start),parts=[],first=Math.min(d,mod(-a,60));
+if(first){parts.push(first);d-=first}if(d>=60)parts.push(d-d%60);if(d%60)parts.push(d%60);
+let s='<svg class="line" viewBox="0 0 800 120" fill="#162e47" text-anchor="middle" font-size="29"><path d="M40 76H760" stroke="#162e47" stroke-width="3"/>';
+function tick(x){s+='<path d="M'+x+' 68v16" stroke="#162e47" stroke-width="3"/><text x="'+x+'" y="111">'+fmt(a)+'</text>'}
+let x=60;tick(x);parts.forEach((p,i)=>{let y=60+(i+1)*680/parts.length;s+='<path d="M'+x+' 73 Q'+(x+y)/2+' 0 '+y+' 73 l-14 -2 m14 2 l-6 -13" fill="none" stroke="#006f68" stroke-width="4"/><text x="'+(x+y)/2+'" y="29" fill="#006f68">+'+duration(p)+'</text>';a+=p;tick(y);x=y});return s+'</svg>'}
+function setInput(k,str){str=str.trim().replace('.',':').replace(/^(\d{1,2})(\d{2})$/, '$1:$2');if(!/^([01]?\d|2[0-3]):[0-5]\d$/.test(str)){alert('Bitte eine Uhrzeit wie 08:35 eingeben.');render();return}if(str){let [h,m]=str.split(':').map(Number);if(k==='start')start=h*60+m;else if(k==='end')end=h*60+m;else{time=h*60+m;freeAngle=null}}render()}
+const input=(k,v)=>'<input aria-label="Zeit für '+({start:'Start',end:'Ende',time:'Uhr'}[k])+'" type="time" step="60" style="width:8.2em;max-width:98%;text-align:center" title="HH:MM" onkeydown="if(event.key===&quot;Enter&quot;)this.blur()" value="'+fmt(v)+'" onchange="setInput(\''+k+'\',this.value)">';
+function durations(){
+function side(k,v,i,title){let hide=missing===i&&!shown;return '<div><h3>'+title+'</h3>'+(hide?'<svg class="face" viewBox="0 0 400 400"><circle cx="200" cy="200" r="195" fill="white" stroke="#adc0d1" stroke-width="5" stroke-dasharray="12 9"/><text x="200" y="258" text-anchor="middle" font-size="170" fill="#52677c">?</text></svg><strong>Wann?</strong>':clock(v,k)+input(k,v))+'</div>'}
+main.innerHTML='<section class="duo">'+side('start',start,1,'Startzeit')+'<aside style="width:100%"><div class="card"><h2>'+['Wie lange dauert es?','Wann geht es los?','Wann ist es vorbei?'][missing]+'</h2><div class="big green">'+(!shown&&!missing?'?':duration(mod(end-start)))+'</div>'+(end<start?'<p>Ende am Folgetag</p>':'')+'</div>'+button(shown?'Lösung ausblenden':'Lösung zeigen','shown=!shown;render()','primary')+'</aside>'+side('end',end,2,'Endzeit')+'</section>'+(shown&&showLine?numberLine():'');
+foot.innerHTML=select('Gesucht',[[0,'Zeitdauer gesucht'],[1,'Startzeit gesucht'],[2,'Endzeit gesucht']],missing,'missing=+this.value;shown=false;render()')+select('Schritte',levels,level,'level=+this.value;next()')+button(shown&&showLine?'Rechenstrich aus':'Rechenstrich zeigen','showLine=!(shown&&showLine);shown=true;render()',showLine&&shown?'on':'')+button('Neue Aufgabe','next()','primary')}
+function measure(){
+let hide=blind&&watch,s=elapsed/1000;
+main.innerHTML=(hide?'<div class="face" style="aspect-ratio:1;border-radius:50%;background:#16344e;color:white;display:grid;place-items:center"><h2>Die Zeit läuft …</h2></div>':clock(Math.floor(s/60)%720,'',s%60))+'<aside><div class="card"><h2>'+(blind?'Schätzt '+target+' Sekunden.':'Beobachtet die Zeiger.')+'</h2>'+(hide?'<p>Stoppt, wenn die Zeit um ist.</p>':'<div class="big" style="font-size:min(7vw,12vh)">'+pad(Math.floor(s/60))+':'+pad(Math.floor(s%60))+','+Math.floor(s*10)%10+'</div><p class="small">Minuten und Sekunden</p>')+
+(!watch&&elapsed&&blind?'<h3 class="green">'+(Math.round(s*10)===target*10?'Genau getroffen!':(Math.abs(s-target)).toFixed(1).replace('.',',')+' s zu '+(s<target?'früh':'spät'))+'</h3>':'')+'</div>'+button(watch?'Stopp':elapsed?'Neu starten':'Start','toggleWatch()','primary')+button('Zurücksetzen','resetWatch()')+'<h3>1 min = 60 s</h3></aside>';
+foot.innerHTML=button('Schätzen','blind=true;resetWatch()',blind?'on':'')+button('Messen','blind=false;resetWatch()',!blind?'on':'')+(blind?select('Ziel',[1,10,15,30,60,120].map(v=>[v,v+' s']),target,'target=+this.value;resetWatch()'):'')}
+function resetWatch(){stop();elapsed=0;render()}
+function toggleWatch(){if(watch){elapsed=performance.now()-origin;stop()}else{elapsed=0;origin=performance.now();watch=setInterval(()=>{elapsed=performance.now()-origin;if(!blind){let s=elapsed/1000;$('.face').innerHTML=face(Math.floor(s/60)%720,'',s%60);$('.big').textContent=pad(Math.floor(s/60))+':'+pad(Math.floor(s%60))+','+Math.floor(s*10)%10}},50)}render()}
+function render(){main.className=mode===2?'duration':'';$('nav').innerHTML=['Entdecken','Üben','Zeitdauer','Stoppuhr'].map((l,i)=>button(l,'change('+i+')',mode===i?'active':'')).join('');[explore,practice,durations,measure][mode]()}
+function refresh(){if(mode===0){if($('.face'))$('.face').innerHTML=face(time,'time');$('#read').innerHTML=details()}else if(mode===1){$('.face').innerHTML=face(guess,'guess');$('#feedback').textContent=feedback=''}else durations()}
+function angle(e){let b=drag.rect;return Math.atan2(e.clientX-b.left-b.width/2,b.top+b.height/2-e.clientY)*180/Math.PI}
+main.onpointerdown=e=>{
+let k=e.target.dataset.key;if(!k||drag||!e.isPrimary)return;
+stop();let v={time,guess,start,end}[k];drag={rect:e.target.ownerSVGElement.getBoundingClientRect(),id:e.pointerId,k,h:+e.target.dataset.hour,v,sum:0,base:freeAngle??v/2};drag.last=angle(e);main.setPointerCapture(e.pointerId);e.preventDefault()};
+main.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;if(Math.hypot(e.clientX-drag.rect.left-drag.rect.width/2,e.clientY-drag.rect.top-drag.rect.height/2)<drag.rect.width*.055)return;
+let a=angle(e),d=drag;d.sum+=mod(a-d.last+180,360)-180;d.last=a;
+let unit=mode===0?snap:mode===1?level:1;
+let val=mod(Math.round((d.v+d.sum*(d.h?2:1/6))/unit)*unit);
+if(mode===0&&opt.free){freeAngle=d.base+(d.h?d.sum:0);if(!d.h)time=d.v-d.v%60+val%60}
+else if(d.k==='time')time=val;else if(d.k==='guess')guess=val;else if(d.k==='start')start=val;else end=val;
+refresh()};
+main.onlostpointercapture=main.onpointerup=main.onpointercancel=e=>{if(drag&&drag.id===e.pointerId){drag=null;render()}};
+function settings(){stop();render();
+let labels={minutes:'Minutenzahlen',outer:'Zweiter Stundenring',mono:'Schwarze Zeiger',hour:'Stundenzeiger',minute:'Minutenzeiger',words:'Zeit in Worten',other:'Zweite Uhrzeit',free:'Zeiger unabhängig'};
+dlg.innerHTML='<div class="row spread"><h3>Uhr einstellen</h3>'+button('Fertig','dlg.close()','primary')+'</div><p class="small">Die Anzeigeoptionen gelten vor allem für «Entdecken».</p><div class="row spread">'+input('time',time)+select('Einrasten',levels.map(([v,l])=>[v,'Raster · '+l]),snap,'snap=+this.value')+'</div><div class="opts">'+Object.entries(labels).map(([k,l])=>'<label><input type="checkbox" '+(opt[k]?'checked':'')+' onchange="option(\''+k+'\',this.checked)">'+l+'</label>').join('')+'</div><p class="small">Ziehe die Zeiger an ihren Spitzen. Tippe auf eine Eingabezeit, um sie direkt einzustellen.</p><details><summary>Ideen fürs Plenum</summary><p>Welche beiden Uhrzeiten zeigt dieselbe Zeigerstellung? Was passiert mit dem kurzen Zeiger, wenn der lange eine ganze Runde macht?</p><p>Die Pause beginnt um 09:55 Uhr und endet um 10:15 Uhr. Wie rechnet ihr über die volle Stunde?</p><p>Schätzt eine Minute mit geschlossenen Augen. Messt danach, wie oft ihr in einer Minute in die Hände klatschen könnt.</p><p class="small">LP21 · MA.3.A.1 e/f und MA.3.A.2 d/f. LMVZ «Uhrzeit» und «Zeitdauer». Schweizer Zahlenbuch 3, S. 88–91.</p></details>';dlg.showModal()}
+function option(k,v){opt[k]=v;if(k==='free'){freeAngle=null;view=0}render()}
+document.onkeydown=e=>{if(dlg.open||drag||e.target.matches('input,select'))return;let n={ArrowLeft:-1,ArrowRight:1,ArrowUp:60,ArrowDown:-60}[e.key];if(n&&mode<2){e.preventDefault();shiftTime(n)}};
+render()
+</script></html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#203b60">
+<title>Mathe-Lernwelt</title>
+<style>
+:root{color-scheme:light;--navy:#203b60;--ink:#203047;--muted:#5d6d80;--bg:#f4f6fa;--border:#dde4ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45;min-height:100vh}button,input{font:inherit;color:inherit}a,button,input{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #4276bb;outline-offset:4px}button:disabled{cursor:default}header{background:var(--navy);color:#fff;padding:24px 28px}.head-inner{max-width:1280px;margin:auto;display:flex;align-items:center;gap:16px}.logo{width:54px;height:54px;flex:none;display:grid;grid-template-columns:repeat(2,1fr);gap:5px;padding:8px;background:#ffffff15;border-radius:13px}.logo i{border-radius:4px}.logo i:nth-child(1){background:#ffcc00}.logo i:nth-child(2){background:#16a5d5}.logo i:nth-child(3){background:#ed2929}.logo i:nth-child(4){background:#8ac51c}.brand{color:white;text-decoration:none;display:flex;align-items:center;gap:16px}.brand h1{margin:0;font-size:clamp(27px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.1}.brand p{margin:5px 0 0;font-size:15px;color:#dce8fa}main{max-width:1280px;margin:auto;padding:26px 28px 40px}.toolbar{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap}.toolbar h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.025em;margin:0}.search-wrap{position:relative;max-width:365px;min-width:200px;flex:1}.search-wrap:before{content:"";width:13px;height:13px;border:2px solid #748398;border-radius:50%;position:absolute;top:17px;left:15px;pointer-events:none}.search-wrap:after{content:"";width:8px;height:2px;background:#748398;position:absolute;left:26px;top:31px;transform:rotate(45deg);pointer-events:none}input[type=search]{width:100%;min-height:48px;padding:11px 14px 11px 43px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.area-card,.app-card{background:var(--white);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:18px;color:var(--ink);padding:21px;text-decoration:none;min-width:0;box-shadow:0 4px 16px #2030470a;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left}.area-card:hover,.app-card:hover{transform:translateY(-3px);box-shadow:0 8px 23px #20304714}.area-card:active,.app-card:active{transform:translateY(0)}.area-card{min-height:175px}.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}.symbol{display:grid;place-items:center;width:65px;height:65px;font-size:29px;font-weight:800;border-radius:15px;background:var(--tint);color:var(--accentInk);line-height:1;white-space:nowrap;flex:none}.symbol svg{width:43px;height:43px}.count{font-size:13px;font-weight:650;color:var(--muted);text-align:right}.area-card h3,.app-card h3{margin:0;font-size:clamp(20px,2.4vw,24px);line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere}.area-card .card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:auto;font-size:14px;color:var(--muted)}.arrow{border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);width:9px;height:9px;margin-right:5px;flex:none;color:var(--accentInk)}.area-card p,.app-card p{margin:0;color:var(--muted);font-size:16px}.app-card{min-height:224px}.app-card .app-open{display:flex;align-items:center;gap:10px;color:var(--accentInk);font-weight:750;margin-top:auto;padding-top:5px}.topic{color:var(--accentInk);font-weight:650;font-size:13px}.area-heading{display:flex;align-items:center;gap:13px;margin:0 0 17px}.area-heading h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;letter-spacing:-.03em;margin:0}.area-heading .symbol{width:52px;height:52px;font-size:24px}.group-heading{border-left:6px solid var(--accent);padding-left:12px;font-size:23px;line-height:1.3;margin:0 0 14px}.group{margin:0 0 26px}.back{display:inline-flex;align-items:center;gap:10px;background:white;border:1px solid var(--border);border-radius:12px;color:var(--navy);padding:12px 16px;text-decoration:none;font-weight:700;min-height:48px;margin-bottom:18px}.back .arrow{transform:rotate(-135deg);margin-left:3px;color:inherit}.empty{padding:28px 22px;background:#fff;border:1px dashed #c7d2de;border-radius:15px;font-size:17px;color:var(--muted);margin:0}.empty strong{display:block;color:var(--ink);font-size:20px;margin-bottom:5px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;margin:-1px}
+@media(min-width:1150px){.area-card{min-height:195px;padding:24px}.app-card{padding:24px}.symbol{width:74px;height:74px;font-size:32px}}
+@media(max-width:900px){main{padding:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.area-card{min-height:175px}.toolbar{gap:12px}header{padding:20px 22px}}
+@media(max-width:540px){main{padding:16px}.grid{grid-template-columns:1fr;gap:12px}.toolbar{align-items:stretch;margin-bottom:16px}.search-wrap{max-width:none;flex-basis:100%}.area-card{min-height:0;padding:16px;gap:9px}.area-card h3{font-size:21px}.symbol{width:52px;height:52px;font-size:24px}.app-card{min-height:190px}.brand{gap:12px}.logo{width:45px;height:45px;padding:6px}header{padding:18px 16px}.brand p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="head-inner"><a class="brand" href="#start" aria-label="Mathe-Lernwelt, Startseite"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h1>Mathe-Lernwelt</h1><p>Entdecken, verstehen und üben.</p></div></a></div></header>
+<main>
+<div class="toolbar"><h2 id="toolbar-title">Wähle dein Thema</h2><div class="search-wrap"><label class="sr-only" for="search">Lernapp suchen</label><input id="search" type="search" placeholder="Lernapp suchen …" autocomplete="off"></div></div>
+<div id="content"></div><p id="announcement" class="sr-only" aria-live="polite"></p>
+<noscript><p>Aktiviere JavaScript, um die Lernapp-Sammlung zu öffnen.</p></noscript>
+</main>
+<script>
+'use strict';
+// ================================================================
+// NEUE LERNAPPS: Hier einen Eintrag ergänzen, nicht im Layout.
+// category: zahlen | geo | plus | mal | groessen
+// topic: konkreter Lerninhalt (optional)
+// url: relativer Dateipfad, z. B. 'Mal-Memory.html'
+// icon: multiply | dots | clock | numbers | geometry | plus | measure
+// Beispiel:
+// {title:'Mal-Memory', category:'mal', topic:'Einmaleins',
+//  description:'Finde passende Malrechnungen.', url:'Mal-Memory.html', icon:'multiply'},
+// ================================================================
+const apps = [
+  {title:'Einmaleins-Trainer',category:'mal',topic:'Einmaleins',description:'Trainiere die Malreihen in deinem eigenen Tempo.',url:'Einmaleins-Trainer.html',icon:'multiply'},
+  {title:'Punktefeld-Labor',category:'mal',topic:'Einmaleins',description:'Entdecke Malrechnungen und ihre Zusammenhänge.',url:'Punktefeld-Labor.html',icon:'dots'},
+  {title:'Lernuhr',category:'groessen',topic:'Uhrzeit und Zeitdauer',description:'Lerne die Uhrzeit kennen und übe mit der Lernuhr.',url:'Lernuhr.html',icon:'clock'},
+];
+// Fünf mathematische Bereiche und Lehrmittelfarben (LMVZ).
+const areas = [
+  {id:'zahlen',name:'Zahlen und Ziffern',color:'#ffcc00',tint:'#fff5c7',ink:'#795600',icon:'numbers'},
+  {id:'geo',name:'Geometrie',color:'#16a5d5',tint:'#e0f5fc',ink:'#075b79',icon:'geometry'},
+  {id:'plus',name:'Addition und Subtraktion',color:'#ff8800',tint:'#fff0dc',ink:'#884400',icon:'plus'},
+  {id:'mal',name:'Multiplikation und Division',color:'#ed2929',tint:'#ffe7e7',ink:'#a01c1c',icon:'multiply'},
+  {id:'groessen',name:'Grössen und Daten',color:'#8ac51c',tint:'#edf7d9',ink:'#426600',icon:'measure'}
+];
+const icons={
+  numbers:'123',geometry:'△ □',plus:'+ −',multiply:'× ÷',measure:'cm',
+  dots:'<svg viewBox="0 0 48 48" aria-hidden="true">'+Array.from({length:12},(_,i)=>'<circle cx="'+(9+i%4*10)+'" cy="'+(13+Math.floor(i/4)*11)+'" r="3.8" fill="currentColor"/>').join('')+'</svg>',
+  clock:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 10V24L35 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'
+};
+const root=document.getElementById('content'), search=document.getElementById('search'), title=document.getElementById('toolbar-title'), announcement=document.getElementById('announcement');
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+function theme(e,a){e.style.setProperty('--accent',a.color);e.style.setProperty('--tint',a.tint);e.style.setProperty('--accentInk',a.ink);return e}
+function symbol(icon){const e=el('span','symbol');e.setAttribute('aria-hidden','true');e.innerHTML=icons[icon]||icons.numbers;return e}
+function arrow(){const e=el('span','arrow');e.setAttribute('aria-hidden','true');return e}
+function appCount(n){return n===1?'1 Lernapp':n+' Lernapps'}
+function areaCard(a){
+  const items=apps.filter(x=>x.category===a.id);
+  const link=theme(el('a','area-card'),a);link.href='#'+a.id;
+  const top=el('div','card-top');top.append(symbol(a.icon),el('span','count',appCount(items.length)));
+  const bottom=el('div','card-bottom');bottom.append(el('span','',items.length?'Lernapps ansehen':'Noch keine Lernapps'),arrow());
+  link.append(top,el('h3','',a.name),bottom);
+  return link;
+}
+function appCard(app,a){
+  const link=theme(el('a','app-card'),a);link.setAttribute('href',app.url);
+  link.append(symbol(app.icon||a.icon),el('h3','',app.title));
+  if(app.topic)link.append(el('span','topic',app.topic));
+  if(app.description)link.append(el('p','',app.description));
+  const open=el('span','app-open','App öffnen');open.append(arrow());link.append(open);return link;
+}
+function appGrid(items,a){const grid=el('div','grid');items.forEach(app=>grid.append(appCard(app,a)));return grid}
+function back(){const link=el('a','back');link.href='#start';link.append(arrow(),el('span','','Alle Themen'));return link}
+function empty(heading,body){const e=el('div','empty');e.append(el('strong','',heading),el('span','',body));return e}
+function activeArea(){return areas.find(a=>location.hash==='#'+a.id)||null}
+function normalize(value){return value.toLocaleLowerCase('de-CH').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
+function matching(a,q){return apps.filter(x=>x.category===a.id&&normalize([x.title,x.topic||'',x.description||'',a.name].join(' ')).includes(q))}
+function render(){
+  const area=activeArea(),q=normalize(search.value);
+  root.replaceChildren();
+  if(area){
+    title.textContent='Lernapps auswählen';
+    root.append(back());
+    const heading=theme(el('div','area-heading'),area);heading.append(symbol(area.icon),el('h2','',area.name));root.append(heading);
+    const items=matching(area,q);
+    if(items.length)root.append(appGrid(items,area));
+    else root.append(q?empty('Keine passenden Lernapps','Versuche einen anderen Suchbegriff.'):empty('Noch keine Lernapps','Dieser Themenbereich wird nach und nach erweitert.'));
+    announcement.textContent=area.name+': '+appCount(items.length);
+  }else if(q){
+    title.textContent='Suchergebnisse';
+    let total=0;
+    areas.forEach(a=>{const items=matching(a,q);if(!items.length)return;total+=items.length;const section=theme(el('section','group'),a);section.append(el('h3','group-heading',a.name),appGrid(items,a));root.append(section)});
+    if(!total)root.append(empty('Keine passenden Lernapps','Versuche einen anderen Suchbegriff.'));
+    announcement.textContent=appCount(total)+' gefunden';
+  }else{
+    title.textContent='Wähle dein Thema';
+    const grid=el('nav','grid');grid.setAttribute('aria-label','Mathematische Bereiche');areas.forEach(a=>grid.append(areaCard(a)));root.append(grid);
+    announcement.textContent='Fünf mathematische Bereiche';
+  }
+}
+search.addEventListener('input',render);
+window.addEventListener('hashchange',()=>{search.value='';render();window.scrollTo(0,0)});
+document.querySelector('.brand').addEventListener('click',()=>{search.value='';render()});
+render();
+</script>
+</body>
+</html>

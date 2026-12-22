@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f6f9">
+<title>Punktefeld-Labor · Mathematik</title>
+<style>
+:root{--bg:#f3f6f9;--ink:#162e47;--muted:#53687d;--line:#d4dfe9;--teal:#006f68;--blue:#1767bb;--blue-light:#e7f1fc;--orange:#b8570b;--orange-light:#fff0d9;--shadow:0 3px 14px #16345409;--unit:clamp(18px,1.5vw,24px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,system-ui,sans-serif;font-size:var(--unit);font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit}button,select{min-height:46px;background:white;border:1px solid #c5d4e1;border-radius:12px;padding:.52em .78em;font-weight:650;cursor:pointer;touch-action:manipulation}button:hover{background:#e6f2f2}button:active{transform:translateY(1px)}button[aria-pressed=true],button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover{background:#00584f}button:disabled{cursor:default;opacity:.45;transform:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#board:focus-visible{outline:3px solid #e79423;outline-offset:3px}button:disabled:hover{background:white}a{color:var(--teal);font-weight:bold;text-decoration:none}a:hover{text-decoration:underline}button.small{font-size:.85em;min-height:44px}header{background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 3vw;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px;font-size:1.2em;letter-spacing:-.035em;font-weight:750}.logo{width:36px;height:36px;background:var(--teal);border-radius:10px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px;padding:7px}.logo i{background:white;border-radius:50%}.logo i:nth-child(3n){opacity:.45}.tabs{display:flex;gap:6px;background:#edf2f6;border-radius:14px;padding:4px}.tabs button{border:0;background:transparent;padding:.5em .9em;color:var(--muted);white-space:nowrap}.tabs button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 2px 6px #16345412}.home{font-size:.8em;white-space:nowrap}.header-actions{display:flex;align-items:center;gap:12px}.header-actions button{font-size:.8em}.page{max-width:1360px;margin:auto;padding:24px 28px 28px}.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:22px}.card{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}.board-card{display:flex;flex-direction:column;align-items:center;gap:12px}.board-top{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px;min-height:36px}.board-top h1{margin:0;font-size:1.15em;letter-spacing:-.02em}.board-top span{font-size:.78em;color:var(--muted)}.board-wrap{width:min(100%, 64vh, 640px);display:grid;grid-template-columns:26px 1fr;grid-template-rows:24px 1fr;gap:5px;align-items:stretch}.axis-top,.axis-left{display:grid;gap:0;color:var(--muted);font-size:.75em;text-align:center;font-weight:700}.axis-top{grid-template-columns:repeat(10,1fr);grid-column:2;align-items:center}.axis-left{grid-template-rows:repeat(10,1fr);grid-row:2;align-items:center}.axis-top span.active,.axis-left span.active{color:var(--blue);font-weight:800}.board{position:relative;grid-column:2;grid-row:2;aspect-ratio:1;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);overflow:hidden;border:1px solid #d3dee9;border-radius:12px;background:#f8fafc;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.cell{display:grid;place-items:center;position:relative;pointer-events:none}.cell .dot{width:61%;aspect-ratio:1;border-radius:50%;background:#ced8e2;transition:background .08s;box-sizing:border-box}.cell.selected .dot{background:var(--blue)}.cell.part2 .dot{background:var(--orange)}.cell.selected{background:var(--blue-light)}.cell.part2{background:var(--orange-light)}.board.grouping .cell:nth-child(10n+5){border-right:2px solid #afbdcc}.board.grouping .cell:nth-child(n+41):nth-child(-n+50){border-bottom:2px solid #afbdcc}.selection{position:absolute;top:0;left:0;border:2px solid var(--blue);pointer-events:none;border-radius:7px}.selection.hidden{display:none}.selection:after{content:'';width:13px;height:13px;border:2px solid white;border-radius:50%;background:var(--blue);position:absolute;bottom:0;right:0;transform:translate(20%,20%)}.split-line{display:none;position:absolute;border-radius:16px;padding:0;z-index:3;background:transparent;touch-action:none;min-height:0;border:0;transform:none;cursor:ns-resize}.split-line.show{display:block}.split-line:before{content:'';position:absolute;inset:9px 0;height:3px;background:#713d06;border-radius:4px}.split-line:after{content:'↕';position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:30px;line-height:26px;text-align:center;background:#fff5df;border:1px solid #9c5517;border-radius:9px;font-size:20px;color:#713d06}.split-line.vertical{cursor:ew-resize}.split-line.vertical:before{inset:0 9px;width:3px;height:auto}.split-line.vertical:after{content:'↔';top:auto;right:auto;left:50%;bottom:4px;transform:translateX(-50%)}.split-line:hover{background:transparent}.board.readonly{cursor:default}.board.readonly .selection:after{display:none}.tip{font-size:.82em;color:var(--muted);text-align:center;margin:0;line-height:1.35}.legend{display:flex;justify-content:center;gap:15px;font-size:.78em;flex-wrap:wrap;color:var(--muted)}.legend span{display:flex;gap:7px;align-items:center}.swatch{height:13px;width:13px;background:var(--blue);border-radius:50%;display:inline-block}.swatch.orange{background:var(--orange)}.side{display:grid;gap:14px}.equation-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;min-height:130px}.equation{font-size:clamp(36px,4.5vw,64px);font-weight:750;letter-spacing:-.045em;line-height:1.15;white-space:nowrap}.equation .product{color:var(--teal)}.eq-label{font-size:.8em;color:var(--muted);margin-bottom:7px}.addition{font-size:.9em;color:var(--muted);line-height:1.45;margin-top:10px;overflow-wrap:anywhere}.explanation{font-size:.85em;color:var(--muted);margin-top:9px}.controls{display:grid;gap:12px}.field-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field-controls p{font-size:.79em;font-weight:700;text-align:center;margin:0 0 8px;color:var(--muted)}.stepper{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f7f9fb}.stepper button{border:0;border-radius:0;padding:0;font-size:1.25em;min-height:46px}.stepper output{font-size:1.35em;font-weight:bold;text-align:center}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{flex:1;font-size:.83em;white-space:nowrap}.split-controls{padding:16px}.split-header{display:flex;gap:10px;align-items:center;justify-content:space-between}.split-header h2{font-size:1em;margin:0;letter-spacing:-.02em}.split-header button{font-size:.78em}.split-options{display:grid;gap:12px;margin-top:14px}.seg{display:grid;grid-template-columns:1fr 1fr;gap:7px}.seg button{font-size:.85em}.decomposition{background:#f7f9fb;padding:14px;border-radius:12px;text-align:center;line-height:1.55;font-weight:bold;font-size:clamp(18px,2vw,28px)}.blue{color:var(--blue)}.orange-text{color:var(--orange)}.split-slider{display:flex;gap:10px;align-items:center;font-size:.84em}.split-slider input{flex:1;min-width:0;accent-color:var(--blue);height:30px;touch-action:pan-y}.options{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px 3px;margin-top:14px}.options label{display:flex;align-items:center;gap:8px;font-size:.84em;color:var(--muted);min-height:38px;cursor:pointer}.options input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal);margin:0}.practice-card h2{font-size:1.05em;margin:0 0 12px}.practice-card p{margin:8px 0 14px;font-size:.9em;line-height:1.35;color:var(--muted)}.practice-card select{width:100%;font-size:.9em}.answer-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:14px 0;font-size:1.35em;font-weight:bold}.answer-row input{width:3em;min-width:0;min-height:54px;text-align:center;font-weight:bold;padding:.25em .1em;border:2px solid var(--line);border-radius:10px;background:#fff}.answer-row input:last-child{width:3.4em}.feedback{min-height:2.8em;font-size:.87em;font-weight:bold;line-height:1.4;margin:11px 0 0;color:var(--muted)}.feedback.correct{color:#006b4a}.feedback.try-again{color:#a34b0d}.practice-target{font-size:clamp(40px,5vw,68px);font-weight:bold;letter-spacing:-.04em;text-align:center;margin:16px 0}.practice-tools{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}.practice-tools button{flex:1;font-size:.85em}.status{font-size:.78em;color:var(--muted);line-height:1.35}.hidden,[hidden]{display:none!important}.footer{text-align:center;font-size:.75em;color:var(--muted);padding:6px 18px 24px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;width:max-content;max-width:92vw;background:#162e47;color:white;padding:13px 18px;border-radius:10px;font-size:.9em;box-shadow:0 5px 15px #162e4730}.numbers-off .axis-top,.numbers-off .axis-left{visibility:hidden}.split-off{opacity:.65}.skip{position:absolute;top:-100px;left:8px;background:white;padding:10px;z-index:20}.skip:focus{top:8px}
+@media(min-width:1000px) and (min-height:850px){.page{padding-top:36px}.card{padding:24px}.side{gap:18px}.board-wrap{width:min(100%,65vh,650px)}}
+@media(max-width:850px){.page{padding:16px}.workspace{gap:14px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.card{padding:14px;border-radius:16px}.field-controls{gap:7px}.stepper{grid-template-columns:38px 1fr 38px}.stepper button{min-height:44px}.equation{font-size:clamp(30px,4.6vw,52px)}.board-wrap{width:min(100%,64vh,590px)}}
+@media(max-width:650px){header{padding:10px 13px;gap:9px}.brand{font-size:1.03em}.logo{width:31px;height:31px}.header-actions{gap:8px}.home{font-size:.75em}.header-actions button{padding:.45em .6em}.tabs{order:3;width:100%;justify-content:center}.tabs button{flex:1}.page{padding:12px}.workspace{grid-template-columns:1fr}.board-wrap{width:min(100%,56vh,520px)}.board-top h1{font-size:1em}.board-top span{font-size:.67em}.card{padding:14px}.equation{font-size:clamp(38px,10vw,58px)}.side{gap:12px}.field-controls{gap:12px}.stepper{grid-template-columns:48px 1fr 48px}.options{margin-top:8px}.board-card{gap:8px}.equation-card{min-height:100px}.split-options{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#board">Zum Punktefeld</a>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Punktefeld-Labor</div>
+  <nav class="tabs" aria-label="Lernmodus"><button id="exploreTab" aria-pressed="true">Entdecken</button><button id="practiceTab" aria-pressed="false">Üben</button></nav>
+  <div class="header-actions"><a class="home" href="../../">Startseite</a><button id="full" title="Vollbild umschalten">Vollbild</button></div>
+</header>
+<main class="page">
+  <div class="workspace">
+    <section class="card board-card" aria-label="Hunderterpunktefeld">
+      <div class="board-top"><h1>100er-Punktefeld</h1><span id="boardMode">Frei entdecken</span></div>
+      <div class="board-wrap" id="boardWrap">
+        <div id="colsAxis" class="axis-top" aria-hidden="true"></div>
+        <div id="rowsAxis" class="axis-left" aria-hidden="true"></div>
+        <div id="board" class="board grouping" tabindex="0" role="group" aria-label="Interaktives Hunderterpunktefeld" aria-describedby="boardTip">
+          <div class="selection" id="selection" aria-hidden="true"></div>
+          <button id="divider" class="split-line" type="button" aria-label="Trennlinie verschieben"></button>
+        </div>
+      </div>
+      <p class="tip" id="boardTip">Tippe auf einen Punkt oder ziehe über das Feld.</p>
+      <div class="legend" id="legend"><span><i class="swatch"></i>Ausgewählte Punkte</span><span id="legendTwo" hidden><i class="swatch orange"></i>Zweiter Teil</span></div>
+    </section>
+    <aside class="side" id="exploreSide">
+      <section class="card equation-card" aria-live="polite">
+        <div class="eq-label">Deine Malrechnung</div>
+        <div class="equation" id="equation"></div>
+        <div class="explanation" id="explanation"></div>
+        <div class="addition" id="addition"></div>
+      </section>
+      <section class="card controls" aria-label="Punktefeld einstellen">
+        <div class="field-controls">
+          <div><p>Anzahl Reihen</p><div class="stepper"><button type="button" data-step="r:-1" aria-label="Eine Reihe weniger">−</button><output id="rowsCount">4</output><button type="button" data-step="r:1" aria-label="Eine Reihe mehr">+</button></div></div>
+          <div><p>Punkte pro Reihe</p><div class="stepper"><button type="button" data-step="c:-1" aria-label="Ein Punkt pro Reihe weniger">−</button><output id="colsCount">7</output><button type="button" data-step="c:1" aria-label="Ein Punkt pro Reihe mehr">+</button></div></div>
+        </div>
+        <div class="actions"><button id="swap">Tauschaufgabe</button><button id="random">Zufallsaufgabe</button><button id="reset">Zurücksetzen</button></div>
+      </section>
+      <section class="card split-controls">
+        <div class="split-header"><h2>Malrechnung zerlegen</h2><button id="splitToggle" aria-pressed="false">Trennlinie zeigen</button></div>
+        <div id="splitOptions" class="split-options" hidden>
+          <div class="seg"><button id="splitRows" aria-pressed="true">Reihen teilen</button><button id="splitCols" aria-pressed="false">Spalten teilen</button></div>
+          <div class="split-slider"><label for="splitRange">Trennlinie</label><input id="splitRange" type="range" min="1" max="3" value="2"><output id="splitValue">2</output></div>
+          <div id="decomposition" class="decomposition"></div>
+          <p class="tip" id="splitHint">Ziehe die Trennlinie an die gewünschte Stelle.</p>
+        </div>
+      </section>
+    </aside>
+    <aside class="side" id="practiceSide" hidden>
+      <section class="card practice-card">
+        <h2>Aufgabenart</h2>
+        <select id="practiceKind" aria-label="Aufgabenart"><option value="read">Punktefeld ablesen</option><option value="build">Malrechnung legen</option></select>
+        <div class="practice-tools"><button type="button" id="newTask">Neue Aufgabe</button><button type="button" id="reveal">Lösung zeigen</button></div>
+      </section>
+      <section class="card practice-card" id="practiceRead">
+        <h2>Welche Malrechnung passt?</h2>
+        <p>Wie viele Reihen siehst du? Wie viele Punkte hat jede Reihe?</p>
+        <form id="readForm" novalidate>
+          <div class="answer-row"><input id="answerR" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Anzahl Reihen" placeholder="?"><span>×</span><input id="answerC" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Punkte pro Reihe" placeholder="?"><span>=</span><input id="answerP" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Ergebnis" placeholder="?"></div>
+          <button type="submit" class="primary" style="width:100%">Prüfen</button>
+        </form>
+        <div class="feedback" id="readFeedback" role="status"></div>
+      </section>
+      <section class="card practice-card" id="practiceBuild" hidden>
+        <h2>Lege die Malrechnung</h2>
+        <div class="practice-target" id="target"></div>
+        <p>Markiere die passende Anzahl Reihen und Punkte pro Reihe.</p>
+        <div class="field-controls" style="margin-bottom:14px">
+          <div><p>Anzahl Reihen</p><div class="stepper"><button type="button" data-step="r:-1" aria-label="Eine Reihe weniger">−</button><output id="practiceRows">1</output><button type="button" data-step="r:1" aria-label="Eine Reihe mehr">+</button></div></div>
+          <div><p>Punkte pro Reihe</p><div class="stepper"><button type="button" data-step="c:-1" aria-label="Ein Punkt pro Reihe weniger">−</button><output id="practiceCols">1</output><button type="button" data-step="c:1" aria-label="Ein Punkt pro Reihe mehr">+</button></div></div>
+        </div>
+        <button id="checkBuild" class="primary" type="button" style="width:100%">Prüfen</button>
+        <div class="feedback" id="buildFeedback" role="status"></div>
+      </section>
+    </aside>
+  </div>
+  <div class="options" aria-label="Anzeigeoptionen">
+    <label><input type="checkbox" id="grouping" checked>Fünferstruktur</label>
+    <label><input type="checkbox" id="numbers" checked>Randzahlen</label>
+    <label id="productLabel"><input type="checkbox" id="showProduct" checked>Ergebnis</label>
+    <label id="sumLabel"><input type="checkbox" id="showSum" checked>Plusrechnung</label>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
+const board=$('board'), divider=$('divider'), selection=$('selection');
+const cells=[];let mode='explore',kind='read',r=4,c=7,split=false,axis='r',cut=2,showSolution=false,task={r:4,c:6},explore={r:4,c:7,split:false,axis:'r',cut:2},drag=null,toastTimer;
+for(let i=0;i<10;i++){for(const id of ['colsAxis','rowsAxis']){const s=document.createElement('span');s.textContent=i+1;$(id).append(s)}for(let j=0;j<10;j++){const cell=document.createElement('div');cell.className='cell';cell.setAttribute('aria-hidden','true');const dot=document.createElement('span');dot.className='dot';cell.append(dot);board.insertBefore(cell,selection);cells.push(cell)}}
+function activeField(){return mode==='explore'||(kind==='build'&&!showSolution)}
+function dimension(){return axis==='r'?r:c}
+function normalizeCut(){cut=clamp(cut,1,Math.max(1,dimension()-1))}
+function sync(){
+  normalizeCut();
+  const isExplore=mode==='explore', canSplit=isExplore&&split&&dimension()>1, editable=activeField();
+  $('exploreTab').setAttribute('aria-pressed',isExplore);$('practiceTab').setAttribute('aria-pressed',!isExplore);
+  $('exploreSide').hidden=!isExplore;$('practiceSide').hidden=isExplore;$('practiceRead').hidden=kind!=='read';$('practiceBuild').hidden=kind!=='build';
+  $('productLabel').hidden=!isExplore;$('sumLabel').hidden=!isExplore;$('boardMode').textContent=isExplore?'Frei entdecken':kind==='read'?'Punktefeld ablesen':'Malrechnung legen';
+  board.classList.toggle('readonly',!editable);board.classList.toggle('grouping',$('grouping').checked);$('boardWrap').classList.toggle('numbers-off',!$('numbers').checked);
+  cells.forEach((cell,i)=>{const y=Math.floor(i/10)+1,x=i%10+1,selected=y<=r&&x<=c;cell.classList.toggle('selected',selected);cell.classList.toggle('part2',selected&&canSplit&&(axis==='r'?y>cut:x>cut))});
+  selection.style.width=`${c*10}%`;selection.style.height=`${r*10}%`;
+  for(let i=0;i<10;i++){$('rowsAxis').children[i].classList.toggle('active',i<r);$('colsAxis').children[i].classList.toggle('active',i<c)}
+  board.setAttribute('aria-label', kind==='read'&&!isExplore&&!showSolution?'Hunderterpunktefeld mit markierten Punkten':`Punktefeld: ${r} Reihen mit je ${c} Punkten`);
+  $('boardTip').textContent=editable?'Tippe auf einen Punkt oder ziehe über das Feld.':kind==='read'?'Lies die markierten Reihen und Punkte ab.':'Die passende Lösung ist markiert.';
+  $('legendTwo').hidden=!canSplit;
+  for(const id of ['rowsCount','practiceRows'])$(id).textContent=r;for(const id of ['colsCount','practiceCols'])$(id).textContent=c;
+  document.querySelectorAll('[data-step]').forEach(b=>{const [k,d]=b.dataset.step.split(':');const val=k==='r'?r:c;b.disabled=!editable||val+Number(d)<1||val+Number(d)>10});
+  const productVisible=$('showProduct').checked;
+  $('equation').innerHTML=`${r} × ${c} = <span class="product">${productVisible?r*c:'?'}</span>`;
+  $('explanation').textContent=`${r} ${r===1?'Reihe':'Reihen'} mit je ${c} ${c===1?'Punkt':'Punkten'}`;
+  $('addition').hidden=!$('showSum').checked;$('addition').textContent=Array(r).fill(c).join(' + ')+(productVisible?` = ${r*c}`:' = ?');
+  $('splitToggle').setAttribute('aria-pressed',split);$('splitToggle').textContent=split?'Trennlinie verbergen':'Trennlinie zeigen';$('splitOptions').hidden=!split;
+  $('splitRows').setAttribute('aria-pressed',axis==='r');$('splitCols').setAttribute('aria-pressed',axis==='c');$('splitRange').disabled=dimension()<2;$('splitRange').max=Math.max(1,dimension()-1);$('splitRange').value=cut;$('splitValue').textContent=dimension()>1?cut:'–';
+  divider.className='split-line'+(canSplit?' show':'')+(axis==='c'?' vertical':'');divider.tabIndex=canSplit?0:-1;
+  divider.style.cssText=axis==='r'?`left:0;top:calc(${cut*10}% - 10px);width:${c*10}%;height:22px;`:`left:calc(${cut*10}% - 10px);top:0;width:22px;height:${r*10}%;`;
+  $('splitHint').textContent=dimension()>1?'Ziehe die Trennlinie oder nutze den Schieberegler.':'Wähle mindestens zwei '+(axis==='r'?'Reihen.':'Spalten.');
+  if(dimension()>1){let a=axis==='r'?cut:r,b=axis==='r'?c:cut,d=axis==='r'?r-cut:r,e=axis==='r'?c:c-cut;let p=a*b,q=d*e;$('decomposition').innerHTML=`<div><span class="blue">${a} × ${b}</span> + <span class="orange-text">${d} × ${e}</span></div><div>${productVisible?`<span class="blue">${p}</span> + <span class="orange-text">${q}</span> = ${r*c}`:`${r} × ${c} = ?`}</div>`}else $('decomposition').textContent='Hier ist keine Zerlegung möglich.';
+  $('target').textContent=`${task.r} × ${task.c} ${showSolution?'= '+task.r*task.c:'= ?'}`;
+  $('reveal').disabled=showSolution;$('checkBuild').disabled=showSolution;
+}
+function feedback(id,msg,type=''){const el=$(id);el.textContent=msg;el.className='feedback'+(type?' '+type:'')}
+function clearFeedback(){feedback('readFeedback','');feedback('buildFeedback','')}
+function setField(y,x){if(!activeField())return;r=clamp(y,1,10);c=clamp(x,1,10);if(mode==='practice')feedback('buildFeedback','');sync()}
+function randomPair(old){let a,b;do{a=1+Math.floor(Math.random()*10);b=1+Math.floor(Math.random()*10)}while(a===old.r&&b===old.c);return{r:a,c:b}}
+function newTask(){task=randomPair(task);showSolution=false;clearFeedback();['answerR','answerC','answerP'].forEach(id=>{$(id).value='';$(id).disabled=false});$('readForm').querySelector('button').disabled=false;[r,c]=kind==='read'?[task.r,task.c]:[1,1];sync()}
+function showMode(next){if(mode===next)return;if(mode==='explore')explore={r,c,split,axis,cut};mode=next;if(mode==='explore'){({r,c,split,axis,cut}=explore);sync()}else{newTask()}}
+$('exploreTab').onclick=()=>showMode('explore');$('practiceTab').onclick=()=>showMode('practice');$('practiceKind').onchange=e=>{kind=e.target.value;newTask()};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{let [k,n]=b.dataset.step.split(':');n=Number(n);setField(r+(k==='r'?n:0),c+(k==='c'?n:0))});
+$('swap').onclick=()=>{if(split)axis=axis==='r'?'c':'r';[r,c]=[c,r];sync()};$('random').onclick=()=>{const p=randomPair({r,c});setField(p.r,p.c)};$('reset').onclick=()=>{r=1;c=1;split=false;axis='r';cut=1;sync()};
+$('splitToggle').onclick=()=>{split=!split;if(split&&dimension()<2){axis=axis==='r'?'c':'r'}if(split)cut=dimension()>5?5:Math.max(1,Math.floor(dimension()/2));sync()};$('splitRows').onclick=()=>{axis='r';cut=r>5?5:Math.max(1,Math.floor(r/2));sync()};$('splitCols').onclick=()=>{axis='c';cut=c>5?5:Math.max(1,Math.floor(c/2));sync()};$('splitRange').oninput=e=>{cut=Number(e.target.value);sync()};
+['grouping','numbers','showProduct','showSum'].forEach(id=>$(id).onchange=sync);
+function xy(e){const rect=board.getBoundingClientRect();return{x:clamp((e.clientX-rect.left)/rect.width,0,0.999999),y:clamp((e.clientY-rect.top)/rect.height,0,0.999999)}}
+function move(e){const p=xy(e);if(drag.type==='cut'){cut=clamp(Math.round((axis==='r'?p.y:p.x)*10),1,Math.max(1,dimension()-1));sync()}else setField(Math.floor(p.y*10)+1,Math.floor(p.x*10)+1)}
+board.addEventListener('pointerdown',e=>{if(!activeField()||drag||e.button!==0)return;e.preventDefault();const isCut=divider.contains(e.target);drag={id:e.pointerId,type:isCut?'cut':'field'};board.setPointerCapture(e.pointerId);if(!isCut)move(e)});
+board.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id)move(e)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])board.addEventListener(ev,e=>{if(drag&&e.pointerId===drag.id)drag=null});
+board.addEventListener('keydown',e=>{if(!activeField())return;const keys={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};if(!keys[e.key])return;e.preventDefault();const [dy,dx]=keys[e.key];if(e.target===divider){cut=clamp(cut+(axis==='r'?(dy||dx):(dx||dy)),1,Math.max(1,dimension()-1));sync()}else setField(r+dy,c+dx)});
+$('newTask').onclick=newTask;
+$('readForm').onsubmit=e=>{e.preventDefault();if(showSolution)return;const values=['answerR','answerC','answerP'].map(id=>$(id).value.trim());if(!values.every(v=>/^\d+$/.test(v))){feedback('readFeedback','Trage bitte alle drei Zahlen ein.','try-again');return}const [a,b,p]=values.map(Number);if(a===task.r&&b===task.c&&p===task.r*task.c){feedback('readFeedback','Richtig! Deine Malrechnung passt zum Punktefeld.','correct')}else if(a===task.c&&b===task.r&&a!==b&&p===task.r*task.c){feedback('readFeedback','Das Ergebnis stimmt. Du hast die Tauschaufgabe notiert. Zähle zuerst die Reihen.','try-again')}else if(a!==task.r||b!==task.c){feedback('readFeedback','Schau noch einmal: Wie viele Reihen? Wie viele Punkte pro Reihe?','try-again')}else feedback('readFeedback','Die Faktoren stimmen. Prüfe noch das Ergebnis.','try-again')};
+$('checkBuild').onclick=()=>{if(r===task.r&&c===task.c)feedback('buildFeedback',`Richtig! ${r} × ${c} = ${r*c}.`,'correct');else if(r===task.c&&c===task.r)feedback('buildFeedback','Du hast die Tauschaufgabe gelegt. Achte auf die Reihenfolge der Faktoren.','try-again');else feedback('buildFeedback','Vergleiche die Zahl der Reihen und die Punkte pro Reihe mit der Aufgabe.','try-again')};
+$('reveal').onclick=()=>{showSolution=true;r=task.r;c=task.c;if(kind==='read'){const vals=[r,c,r*c];['answerR','answerC','answerP'].forEach((id,i)=>{$(id).value=vals[i];$(id).disabled=true});$('readForm').querySelector('button').disabled=true;feedback('readFeedback',`Lösung: ${r} × ${c} = ${r*c}.`)}else feedback('buildFeedback',`Lösung: ${r} Reihen mit je ${c} Punkten.`);sync()};
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4300)}
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('Auf diesem iPad kannst du die Seite in Safari über das Teilen-Menü zum Home-Bildschirm hinzufügen.')}catch{toast('Vollbild ist in diesem Browser nicht verfügbar.')}};document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'Vollbild beenden':'Vollbild');
+sync();
+</script>
+</body>
+</html>
